@@ -10,7 +10,7 @@ export function parseItems(raw: string): Item[] {
     const weight = m ? Number(m[2]) : 1;
     let text = (m ? m[1] : line).trim();
     const url = text.match(/https?:\/\/\S+$/)?.[0];
-    if (url) text = text.slice(0, -url.length).trim().replace(/\$$/, "").trim();
+    if (url) text = text.slice(0, -url.length).trim().replace(/[$,]$/, "").trim();
     text = text.replace(/\s*\$/g, ",");
     if (!(weight > 0) || !(text || url)) return [];
     return [{ text: text || url!, url, weight }];
